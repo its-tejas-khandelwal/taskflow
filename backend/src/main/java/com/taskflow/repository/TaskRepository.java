@@ -1,0 +1,12 @@
+package com.taskflow.repository;
+
+import com.taskflow.model.Project;
+import com.taskflow.model.Task;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+
+public interface TaskRepository extends JpaRepository<Task, Long> {
+    List<Task> findByProjectOrderByCreatedAtAsc(Project project);
+    List<Task> findByProjectId(Long projectId);
+}
